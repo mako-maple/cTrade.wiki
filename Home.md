@@ -3,6 +3,6 @@ cTrader の FIX API を利用して超高速自動売買を行う
 
 [[STEP00|STEP00]]　quickfix コピー  
 [[STEP01|STEP01]]　ログイン  
-STEP02　取引可能通貨一覧  
+[[STEP02|STEP02]]　取引可能通貨一覧  
 STEP03　市場情報取得  
 STEP04　ランダム売買  
