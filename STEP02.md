@@ -258,11 +258,11 @@ Currency Pair List
 q
 ```
 
-今後利用するので取引希望通貨の ID を メモ　しておく
-　USDJPY（ドル円） なら、ID 4
-　CADJPY（カナダドル円）なら、ID 15
-　EURUSD（ユーロドル）なら、ID 1
-
-q キー Enter でログアウト
+今後利用するので取引希望通貨の ID を メモ　しておく  
+　USDJPY（ドル円） なら、ID 4  
+　CADJPY（カナダドル円）なら、ID 15  
+　EURUSD（ユーロドル）なら、ID 1  
+  
+q キー Enter でログアウト  
 
 
