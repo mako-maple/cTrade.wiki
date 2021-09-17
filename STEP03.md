@@ -24,7 +24,7 @@ make
 ```
 
 
-#　市場情報取得
+# 市場情報取得
 
 起動したら V キーのあとEnter で < V > MarketDataRequest を送信  
 市場情報が表示されること  
