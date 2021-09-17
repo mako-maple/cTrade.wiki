@@ -1,4 +1,4 @@
-#市場情報取得用ファイルを作成
+# 市場情報取得用ファイルを作成
 
 V_MarketDataRequest.cpp  
 W_MarketDataIncrementalRefresh.cpp  
