@@ -1,3 +1,49 @@
+# 新規注文用のファイルを作成
+
+< D > NewOrderSingle　新規注文の送信用
+< AF > OrderMassStatusRequest　注文一覧取得要求の送信用
+< F > OrderCancelRequest　注文取消し要求の送信用
+< 8 > ExecutionReport　注文結果、注文一覧要求結果、注文取消結果の受信用
+
+
+## 追加したメッセージを呼び出せるように修正
+
+Application.h  
+Appclication.cpp  
+
+## 市場情報取得時にUTC時刻も表示するように修正
+
+W_MarketDataIncrementalRefresh.cpp
+
+
+# コンパイル
+
+追加したソースもコンパイル対象に含めるよう Makefile.am を修正してコンパイル
+
+```bash
+make 
+```
+
+
+# 新規注文
+
+起動したら V キーのあとEnter で < V > MarketDataRequest を送信  
+市場情報が表示されること  
+
+よいタイミング？で  １ キーのあとEnter で < D > NewOrderSingle を［買い］方向で送信  
+よいタイミング？で  ２ キーのあとEnter で < D > NewOrderSingle を［売り］方向で送信  
+
+## 注文一覧と注文取消
+
+注文した後で Ａ キーのあとEnter で 注文一覧<AF> を送信
+注文一覧が表示されること
+
+表示された注文に対して自動的に注文取消<F> を送信し
+注文取消情報が表示されること
+
+
+
+
 
 
 
