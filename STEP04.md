@@ -27,13 +27,149 @@ make
 
 # 新規注文
 
+```bash
+x) Security List Request
+V) Market Data Request
+
+1) New Order Buy
+2) New Order Sell
+A) Order List
+
+q) Quit
+
+Action:
+```
+
 起動したら V キーのあとEnter で < V > MarketDataRequest を送信  
 市場情報が表示されること  
 
-よいタイミング？で  １ キーのあとEnter で < D > NewOrderSingle を［買い］方向で送信  
-よいタイミング？で  ２ キーのあとEnter で < D > NewOrderSingle を［売り］方向で送信  
+#### よいタイミング？で  １ キーのあとEnter で < D > NewOrderSingle を［買い］方向で送信  
 
-## 注文一覧と注文取消
+```bash
+
+Action: 1
+--- < D > ---- NewOrderSingle --------
+  ID 24  Side BUY  Type LIMIT  Qty 10000  Px 100.000  New True
+
+--- < 8 > ---- ExecutionReport --------
+   37 OrderID        : 12355075
+   41 origClOrdID    :
+   11 ClOrdID        : 24
+  911 TotNumReports  :
+  150 ExecType       : 0  New
+   39 OrderStatus    : 0  New
+   55 Symbol         : 4
+   54 Side           : 1
+   38 OrderQty       : 10000
+   40 OrdType        : 2
+   44 Price          : 100
+   99 StopPx         :
+   59 TimeInForce    : 6
+  126 ExpireTime     : 20211006-21:16:52.000
+  151 LeavesQty      : 10000
+   14 CumQty         : 0
+   32 LastQty        :
+    6 AvgPx          :
+   60 TransactTime   : 20211006-21:16:22.651
+   58 Text           :
+  103 OrdRejReason   :
+  721 PosMaintRptID  : 4895403
+  584 MassStatusReqID:
+```
+
+##### 30秒放置すると注文自動無効
+
+```bash
+--- < 8 > ---- ExecutionReport --------
+   37 OrderID        : 12355075
+   41 origClOrdID    :
+   11 ClOrdID        : 24
+  911 TotNumReports  :
+  150 ExecType       : C  Expired
+   39 OrderStatus    : C  Expired
+   55 Symbol         : 4
+   54 Side           : 1
+   38 OrderQty       : 10000
+   40 OrdType        : 2
+   44 Price          : 100
+   99 StopPx         :
+   59 TimeInForce    : 6
+  126 ExpireTime     : 20211006-21:16:52.000
+  151 LeavesQty      : 10000
+   14 CumQty         : 0
+   32 LastQty        :
+    6 AvgPx          :
+   60 TransactTime   : 20211006-21:16:52.001
+   58 Text           :
+  103 OrdRejReason   :
+  721 PosMaintRptID  : 4895403
+  584 MassStatusReqID:
+```
+
+
+#### よいタイミング？で  ２ キーのあとEnter で < D > NewOrderSingle を［売り］方向で送信  
+
+```bash
+--- < D > ---- NewOrderSingle --------
+  ID 3  Side SELL  Type LIMIT  Qty 10000  Px 200.000  New True
+
+--- < 8 > ---- ExecutionReport --------
+   37 OrderID        : 12355085
+   41 origClOrdID    :
+   11 ClOrdID        : 3
+  911 TotNumReports  :
+  150 ExecType       : 0  New
+   39 OrderStatus    : 0  New
+   55 Symbol         : 4
+   54 Side           : 2
+   38 OrderQty       : 10000
+   40 OrdType        : 2
+   44 Price          : 200
+   99 StopPx         :
+   59 TimeInForce    : 6
+  126 ExpireTime     : 20211006-21:21:26.000
+  151 LeavesQty      : 10000
+   14 CumQty         : 0
+   32 LastQty        :
+    6 AvgPx          :
+   60 TransactTime   : 20211006-21:20:56.140
+   58 Text           :
+  103 OrdRejReason   :
+  721 PosMaintRptID  : 4895412
+  584 MassStatusReqID:
+```
+
+##### 売り方向も 30秒放置すると注文自動無効
+
+```bash
+--- < 8 > ---- ExecutionReport --------
+   37 OrderID        : 12355085
+   41 origClOrdID    :
+   11 ClOrdID        : 3
+  911 TotNumReports  :
+  150 ExecType       : C  Expired
+   39 OrderStatus    : C  Expired
+   55 Symbol         : 4
+   54 Side           : 2
+   38 OrderQty       : 10000
+   40 OrdType        : 2
+   44 Price          : 200
+   99 StopPx         :
+   59 TimeInForce    : 6
+  126 ExpireTime     : 20211006-21:21:26.000
+  151 LeavesQty      : 10000
+   14 CumQty         : 0
+   32 LastQty        :
+    6 AvgPx          :
+   60 TransactTime   : 20211006-21:21:26.001
+   58 Text           :
+  103 OrdRejReason   :
+  721 PosMaintRptID  : 4895412
+  584 MassStatusReqID:
+```
+
+
+# 注文一覧と注文取消
 
 注文した後で Ａ キーのあとEnter で 注文一覧<AF> を送信  
 注文一覧が表示されること  
@@ -41,7 +177,197 @@ make
 表示された注文に対して自動的に注文取消<F> を送信し  
 注文取消情報が表示されること  
 
+#### 買いと売りの注文を出して
 
+```bash
+
+--- < D > ---- NewOrderSingle --------
+  ID 4  Side BUY  Type LIMIT  Qty 10000  Px 100.000  New True
+
+--- < 8 > ---- ExecutionReport --------
+   37 OrderID        : 12355088
+   41 origClOrdID    :
+   11 ClOrdID        : 4
+  911 TotNumReports  :
+  150 ExecType       : 0  New
+   39 OrderStatus    : 0  New
+   55 Symbol         : 4
+   54 Side           : 1
+   38 OrderQty       : 10000
+   40 OrdType        : 2
+   44 Price          : 100
+   99 StopPx         :
+   59 TimeInForce    : 6
+  126 ExpireTime     : 20211006-21:24:00.000
+  151 LeavesQty      : 10000
+   14 CumQty         : 0
+   32 LastQty        :
+    6 AvgPx          :
+   60 TransactTime   : 20211006-21:23:30.759
+   58 Text           :
+  103 OrdRejReason   :
+  721 PosMaintRptID  : 4895415
+  584 MassStatusReqID:
+
+
+--- < D > ---- NewOrderSingle --------
+  ID 5  Side SELL  Type LIMIT  Qty 10000  Px 200.000  New True
+
+--- < 8 > ---- ExecutionReport --------
+   37 OrderID        : 12355089
+   41 origClOrdID    :
+   11 ClOrdID        : 5
+  911 TotNumReports  :
+  150 ExecType       : 0  New
+   39 OrderStatus    : 0  New
+   55 Symbol         : 4
+   54 Side           : 2
+   38 OrderQty       : 10000
+   40 OrdType        : 2
+   44 Price          : 200
+   99 StopPx         :
+   59 TimeInForce    : 6
+  126 ExpireTime     : 20211006-21:24:01.000
+  151 LeavesQty      : 10000
+   14 CumQty         : 0
+   32 LastQty        :
+    6 AvgPx          :
+   60 TransactTime   : 20211006-21:23:31.500
+   58 Text           :
+  103 OrdRejReason   :
+  721 PosMaintRptID  : 4895416
+  584 MassStatusReqID:
+```
+
+#### 注文一覧を要求
+
+```bash
+--- < AF > ---- OrderMassStatusRequest --------
+
+```
+
+［売り］の注文(Side=2)確認後に、自動的に <F> キャンセル要求を送信
+
+```bash
+--- < 8 > ---- ExecutionReport --------
+   37 OrderID        : 12355089
+   41 origClOrdID    :
+   11 ClOrdID        : 5
+  911 TotNumReports  : 2
+  150 ExecType       : I  Order Status
+   39 OrderStatus    : 0  New
+   55 Symbol         : 4
+   54 Side           : 2
+   38 OrderQty       : 10000
+   40 OrdType        : 2
+   44 Price          : 200
+   99 StopPx         :
+   59 TimeInForce    : 6
+  126 ExpireTime     : 20211006-21:24:01.000
+  151 LeavesQty      : 10000
+   14 CumQty         : 0
+   32 LastQty        :
+    6 AvgPx          :
+   60 TransactTime   : 20211006-21:23:31.500
+   58 Text           :
+  103 OrdRejReason   :
+  721 PosMaintRptID  : 4895416
+  584 MassStatusReqID: 6
+
+--- < F > ---- OrderCancelRequest --------
+  ID 5
+
+
+```
+
+［買い］の注文(Side=1)確認後に、自動的に <F> キャンセル要求を送信
+
+```bash
+--- < 8 > ---- ExecutionReport --------
+   37 OrderID        : 12355088
+   41 origClOrdID    :
+   11 ClOrdID        : 4
+  911 TotNumReports  : 2
+  150 ExecType       : I  Order Status
+   39 OrderStatus    : 0  New
+   55 Symbol         : 4
+   54 Side           : 1
+   38 OrderQty       : 10000
+   40 OrdType        : 2
+   44 Price          : 100
+   99 StopPx         :
+   59 TimeInForce    : 6
+  126 ExpireTime     : 20211006-21:24:00.000
+  151 LeavesQty      : 10000
+   14 CumQty         : 0
+   32 LastQty        :
+    6 AvgPx          :
+   60 TransactTime   : 20211006-21:23:30.759
+   58 Text           :
+  103 OrdRejReason   :
+  721 PosMaintRptID  : 4895415
+  584 MassStatusReqID: 6
+
+--- < F > ---- OrderCancelRequest --------
+  ID 4
+
+```
+
+### キャンセル要求結果
+
+```bash
+--- < 8 > ---- ExecutionReport --------
+   37 OrderID        : 12355089
+   41 origClOrdID    : 5
+   11 ClOrdID        : 7
+  911 TotNumReports  :
+  150 ExecType       : 4  Cancelled
+   39 OrderStatus    : 4  Cancelled
+   55 Symbol         : 4
+   54 Side           : 2
+   38 OrderQty       : 10000
+   40 OrdType        : 2
+   44 Price          : 200
+   99 StopPx         :
+   59 TimeInForce    : 6
+  126 ExpireTime     : 20211006-21:24:01.000
+  151 LeavesQty      : 10000
+   14 CumQty         : 0
+   32 LastQty        :
+    6 AvgPx          :
+   60 TransactTime   : 20211006-21:23:32.956
+   58 Text           :
+  103 OrdRejReason   :
+  721 PosMaintRptID  : 4895416
+  584 MassStatusReqID:
+
+--- < 8 > ---- ExecutionReport --------
+   37 OrderID        : 12355088
+   41 origClOrdID    : 4
+   11 ClOrdID        : 8
+  911 TotNumReports  :
+  150 ExecType       : 4  Cancelled
+   39 OrderStatus    : 4  Cancelled
+   55 Symbol         : 4
+   54 Side           : 1
+   38 OrderQty       : 10000
+   40 OrdType        : 2
+   44 Price          : 100
+   99 StopPx         :
+   59 TimeInForce    : 6
+  126 ExpireTime     : 20211006-21:24:00.000
+  151 LeavesQty      : 10000
+   14 CumQty         : 0
+   32 LastQty        :
+    6 AvgPx          :
+   60 TransactTime   : 20211006-21:23:33.224
+   58 Text           :
+  103 OrdRejReason   :
+  721 PosMaintRptID  : 4895415
+  584 MassStatusReqID:
+```
+
+無事に注文がキャンセルされました
 
 
 
